@@ -35,11 +35,8 @@ function setStatus(text, state = '') {
   status.dataset.state = state;
 }
 
-/** Ouvre l'enveloppe puis affiche le formulaire. */
-async function openLetter() {
-  if (isOpen || isBusy) return;
-  isBusy = true;
-  // Le bouton reste posé sur l'enveloppe pendant l'animation, puis cède la place à « Envoyer ».
+/** Joue l'ouverture puis affiche le formulaire (sans gérer le verrou ni le focus). */
+async function unfoldLetter() {
   await playLetter('lettre-ouverture');
   image.src = asset('05-contact/lettre-ouverte.png');
   openButton.hidden = true;
@@ -47,6 +44,25 @@ async function openLetter() {
   letter.classList.add('is-open');
   openButton.setAttribute('aria-expanded', 'true');
   isOpen = true;
+}
+
+/** Cache le formulaire puis joue la fermeture ; `showToggle` laisse « Écris-moi » visible pendant l'animation. */
+async function foldLetter(showToggle = true) {
+  form.hidden = true;
+  openButton.hidden = !showToggle;
+  letter.classList.remove('is-open');
+  await playLetter('lettre-fermeture');
+  image.src = asset('05-contact/lettre-fermee.png');
+  openButton.setAttribute('aria-expanded', 'false');
+  isOpen = false;
+}
+
+/** Ouvre l'enveloppe puis affiche le formulaire. */
+async function openLetter() {
+  if (isOpen || isBusy) return;
+  isBusy = true;
+  // Le bouton reste posé sur l'enveloppe pendant l'animation, puis cède la place à « Envoyer ».
+  await unfoldLetter();
   isBusy = false;
   emailField.focus({ preventScroll: true });
 }
@@ -55,15 +71,48 @@ async function openLetter() {
 async function closeLetter() {
   if (!isOpen || isBusy) return;
   isBusy = true;
-  form.hidden = true;
-  openButton.hidden = false;
-  letter.classList.remove('is-open');
-  await playLetter('lettre-fermeture');
-  image.src = asset('05-contact/lettre-fermee.png');
-  openButton.setAttribute('aria-expanded', 'false');
-  isOpen = false;
+  await foldLetter();
   isBusy = false;
   openButton.focus({ preventScroll: true });
+}
+
+/** Trajectoire de l'enveloppe : petit élan, envol hors de l'écran, puis retour par la gauche. */
+const FLIGHT_OUT = [
+  { transform: 'translate(0, 0) rotate(0deg)' },
+  { transform: 'translate(-3%, 4%) rotate(3deg)', offset: 0.25 },
+  { transform: 'translate(130vw, -80vh) rotate(-28deg)' },
+];
+const FLIGHT_IN = [
+  { transform: 'translate(-130vw, 25vh) rotate(18deg)' },
+  { transform: 'translate(2%, -2%) rotate(-2deg)', offset: 0.85 },
+  { transform: 'translate(0, 0) rotate(0deg)' },
+];
+
+/** Fait sortir l'enveloppe de l'écran puis la ramène à sa place. */
+async function flyLetter() {
+  const stage = image.parentElement;
+  const out = stage.animate(FLIGHT_OUT, { duration: 900, easing: 'cubic-bezier(0.55, 0, 0.75, 0.2)', fill: 'forwards' });
+  await out.finished;
+  const back = stage.animate(FLIGHT_IN, { duration: 1000, delay: 350, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1)', fill: 'both' });
+  await back.finished;
+  out.cancel();
+  back.cancel();
+}
+
+/** Après un envoi réussi : l'enveloppe se ferme, part, revient et se rouvre (sauf mouvement réduit). */
+async function sendLetterAway() {
+  if (reduceMotion()) return;
+  isBusy = true;
+  try {
+    await foldLetter(false);
+    await flyLetter();
+    await unfoldLetter();
+    emailField.focus({ preventScroll: true });
+  } catch {
+    /* animation interrompue : le message est déjà parti, on n'affiche pas d'erreur */
+  } finally {
+    isBusy = false;
+  }
 }
 
 /** Affiche ou efface l'erreur d'un champ. */
@@ -129,6 +178,8 @@ async function submit(event) {
   try {
     await sendMessage();
     form.reset();
+    setStatus('');
+    await sendLetterAway();
     setStatus(tx('Message envoyé. Merci, je te réponds vite !', 'Message sent. Thanks, I’ll get back to you soon!'), 'success');
   } catch {
     setStatus(tx('L’envoi a échoué. Réessaie dans un instant.', 'Sending failed. Please try again in a moment.'), 'error');
