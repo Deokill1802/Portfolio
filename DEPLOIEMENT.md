@@ -26,5 +26,7 @@ Alternative OVH : envoyer le contenu de `dist/` en SFTP dans le dossier du multi
 
 ## 4. Après la mise en ligne
 - Web3Forms : si une restriction de domaine est active, y ajouter le nouveau domaine.
-- Google Search Console : ajouter le domaine et soumettre `/sitemap.xml`.
+- Google Search Console : propriété « Préfixe d'URL » `https://www.theoruel.fr/`, validée par la
+  balise HTML (`google-site-verification` dans `index.html` ; le fichier `.html` est redirigé par
+  `cleanUrls`), puis soumettre `/sitemap.xml` et demander l'indexation de la page d'accueil.
 - Tester l'aperçu de partage (LinkedIn Post Inspector) et le formulaire de contact.
