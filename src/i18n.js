@@ -6,8 +6,8 @@ const SUPPORTED = ['fr', 'en'];
 /** Textes fixes de la page (index.html), par langue. */
 const STRINGS = {
   fr: {
-    'meta.title': 'Théo Ruel — Etudiant Master Informatique, Développeur Full Stack',
-    'meta.description': 'Portfolio de Théo Ruel, étudiant en master informatique et développeur full stack : projets, parcours et contact.',
+    'meta.title': 'Théo Ruel — Développeur Full Stack, Master Informatique',
+    'meta.description': 'Théo Ruel, développeur full stack en master informatique à l’Université Savoie Mont Blanc : sites web animés, plateforme Next.js + Supabase, parcours, contact.',
     'lang.switch': 'Switch to English',
     skip: 'Aller au contenu',
     'nav.home': 'Théo Ruel — accueil',
@@ -41,8 +41,8 @@ const STRINGS = {
     'window.close': 'Fermer la fenêtre',
   },
   en: {
-    'meta.title': 'Théo Ruel — Master’s Student in Computer Science, Full Stack Developer',
-    'meta.description': 'Portfolio of Théo Ruel, master’s student in computer science and full stack developer: projects, background and contact.',
+    'meta.title': 'Théo Ruel — Full Stack Developer, Computer Science Master’s Student',
+    'meta.description': 'Théo Ruel, full stack developer and computer science master’s student at Savoie Mont Blanc University: animated websites, a Next.js + Supabase platform, background, contact.',
     'lang.switch': 'Passer en français',
     skip: 'Skip to content',
     'nav.home': 'Théo Ruel — home',
@@ -77,6 +77,9 @@ const STRINGS = {
   },
 };
 
+/** Robots d'indexation : ils voient la version française, celle du HTML et de l'URL canonique. */
+const CRAWLER = /bot|crawl|spider|slurp|lighthouse|inspectiontool/i;
+
 /** Lit la langue demandée dans l'URL, mémorisée, ou déduite du navigateur. */
 function detect() {
   const asked = new URLSearchParams(location.search).get('lang');
@@ -85,6 +88,7 @@ function detect() {
     const saved = localStorage.getItem(KEY);
     if (SUPPORTED.includes(saved)) return saved;
   } catch { /* stockage indisponible */ }
+  if (CRAWLER.test(navigator.userAgent)) return 'fr';
   return navigator.language?.toLowerCase().startsWith('fr') ? 'fr' : 'en';
 }
 
