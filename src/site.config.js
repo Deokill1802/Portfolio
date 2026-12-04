@@ -7,7 +7,7 @@ export const siteConfig = {
    * Adresse publique du site, sans « / » final (ex. 'https://theoruel.fr').
    * Utilisée au build pour l'URL canonique, l'aperçu de partage et le sitemap ; vide = non générés.
    */
-  siteUrl: '',
+  siteUrl: 'https://www.theoruel.fr',
 
   /** URL ou chemin du CV (ex. './cv-theo-ruel.pdf' placé dans public/). */
   cvUrl: './cv-theo-ruel.pdf',
