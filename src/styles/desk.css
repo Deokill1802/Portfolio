@@ -1,0 +1,426 @@
+/* Section À propos : scène du bureau, fiches d'objets, applications. */
+
+.about {
+  /* Largeur de la scène : bornée par la hauteur d'écran pour que le bureau tienne en une page. */
+  --desk-w: min(100vw, 1600px, max(560px, (100svh - var(--nav-height)) * 1.2067));
+  position: relative;
+}
+
+/* Titre posé sur le coin haut-gauche (vide) de la scène. */
+.about__title {
+  position: absolute;
+  z-index: 2;
+  left: calc(50% - var(--desk-w) / 2 + min(var(--gutter), var(--desk-w) * 0.03));
+  top: clamp(8px, var(--desk-w) * 0.016, 26px);
+  pointer-events: none;
+}
+
+.about__title img {
+  height: calc(var(--desk-w) * 0.104);
+}
+
+/* Légende sous la scène, sur le fond de la page. */
+.about__hint {
+  margin: 14px var(--gutter) 0;
+  text-align: center;
+  font-size: clamp(0.8rem, var(--desk-w) * 0.0115, 1.05rem);
+}
+
+/* Scène : tout est positionné en % du repère 1448 × 1200, donc aligné à toute largeur. */
+.desk {
+  position: relative;
+  max-width: var(--desk-w);
+  aspect-ratio: 1448 / 1200;
+  margin: 0 auto;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@media (max-width: 720px) {
+  .about {
+    padding-bottom: 12px;
+  }
+
+  .about__hint {
+    margin-top: 10px;
+  }
+}
+
+.desk__background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.desk__item {
+  position: absolute;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  transition: transform 0.25s var(--ease), filter 0.25s;
+}
+
+.desk__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.desk__item--decor {
+  pointer-events: none;
+}
+
+/* Zone tactile d'au moins 44 px, centrée sur l'objet. */
+button.desk__item::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
+button.desk__item:hover,
+button.desk__item:focus-visible {
+  transform: translateY(-1.5%) scale(1.03);
+  filter: drop-shadow(0 6px 0 rgb(17 18 30 / 0.18));
+}
+
+button.desk__item.is-reacting {
+  animation: desk-react 0.26s var(--ease);
+}
+
+@keyframes desk-react {
+  40% {
+    transform: scale(0.92) rotate(-3deg);
+  }
+  75% {
+    transform: scale(1.08) rotate(2deg);
+  }
+}
+
+.desk__screen {
+  position: absolute;
+  pointer-events: none;
+}
+
+.desk__screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.desk__app {
+  position: absolute;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 20%;
+  pointer-events: auto;
+}
+
+.desk__app:hover,
+.desk__app:focus-visible {
+  background: rgb(255 244 94 / 0.35);
+  outline: 2px solid var(--yellow);
+  outline-offset: 1px;
+}
+
+/* Au doigt, les icônes sont trop petites : tout l'écran ouvre le menu des applications. */
+@media (pointer: coarse), (max-width: 760px) {
+  .desk__app {
+    display: none;
+  }
+}
+
+/* ---------- Fiches d'objets ---------- */
+
+.window[data-kind='fiche'] .window__body,
+.window[data-kind='photo'] .window__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  height: min(540px, calc(100dvh - 110px));
+  text-align: center;
+}
+
+/* Toutes les fiches ont la même taille : l'image prend la place restante. */
+.window[data-kind='fiche'],
+.window[data-kind='photo'] {
+  width: min(600px, calc(100vw - 24px));
+}
+
+.fiche__media {
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.fiche__text {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.fiche__badges {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.fiche__badges button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 4px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.fiche__badges img {
+  height: 56px;
+  width: 100%;
+  object-fit: contain;
+}
+
+/* ---------- Applications ---------- */
+
+.window[data-kind='app'] .window__body {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  min-height: min(52vh, 440px);
+}
+
+.app__kicker {
+  color: var(--cobalt);
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.app__lead {
+  font-weight: 600;
+}
+
+.app__address {
+  padding: 10px 16px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.app__lines {
+  display: grid;
+  gap: 10px;
+  font-size: 1.05rem;
+}
+
+.app__lines li {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.app__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.app__card {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 12px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+}
+
+.app__card img,
+.app__stars,
+.app__bricks {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.app__card h3 {
+  font-size: 1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.app__card--dark {
+  background: var(--ink);
+  color: #fff;
+}
+
+.app__stars {
+  background: radial-gradient(circle at 30% 30%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 60%, var(--yellow) 0 2px, transparent 3px),
+    radial-gradient(circle at 50% 80%, #fff 0 1px, transparent 2px), linear-gradient(160deg, #1b1d3a, var(--cobalt));
+}
+
+.app__bricks {
+  background: repeating-linear-gradient(90deg, var(--coral) 0 24%, transparent 24% 25%),
+    repeating-linear-gradient(0deg, var(--yellow) 0 30%, var(--cobalt) 30% 33%);
+}
+
+.app__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--cobalt);
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.app__card--dark .app__link {
+  color: var(--yellow);
+}
+
+.app__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.app__note {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.app__folders,
+.app__launcher {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+.app__folder,
+.app__launcher button {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 96px;
+  padding: 12px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.2s var(--ease), background 0.2s;
+}
+
+.app__folder:hover,
+.app__launcher button:hover {
+  background: var(--yellow);
+  transform: translateY(-3px);
+}
+
+.app__launcher img {
+  width: 56px;
+  height: 56px;
+}
+
+.app__switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 0 16px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: var(--cursor-pointer);
+}
+
+.app__switch input {
+  appearance: none;
+  position: relative;
+  width: 52px;
+  height: 30px;
+  margin: 0;
+  background: var(--line);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  cursor: var(--cursor-pointer);
+  transition: background 0.2s;
+}
+
+.app__switch input::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  transition: transform 0.2s var(--ease);
+}
+
+.app__switch input:checked {
+  background: var(--cobalt);
+}
+
+.app__switch input:checked::after {
+  transform: translateX(22px);
+}
+
+/* Échiquier */
+.chess {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: min(100%, 420px);
+  margin: 0 auto;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.chess__cell {
+  aspect-ratio: 1;
+  padding: 0;
+  background: var(--paper);
+  border: 0;
+  font-size: clamp(1.2rem, 5vw, 2rem);
+  line-height: 1;
+}
+
+.chess__cell.is-dark {
+  background: #b9c6ff;
+}
+
+.chess__cell[aria-pressed='true'] {
+  background: var(--yellow);
+}
+
+.chess__cell:focus-visible {
+  outline-offset: -3px;
+}

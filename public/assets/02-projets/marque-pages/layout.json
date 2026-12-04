@@ -1,0 +1,66 @@
+{
+  "canvas": {
+    "width": 1800,
+    "height": 1000
+  },
+  "order": [
+    "atlas",
+    "volute",
+    "fete-des-gosses",
+    "lucky-pip"
+  ],
+  "slots": [
+    {
+      "id": "atlas",
+      "index": 1,
+      "color": "#123af5",
+      "anchorX": 1030,
+      "anchorY": 105,
+      "slotWidth": 160,
+      "activeWidth": 160,
+      "inactiveWidth": 84,
+      "activeHeight": 155,
+      "inactiveHeight": 100,
+      "label": "ATLAS"
+    },
+    {
+      "id": "volute",
+      "index": 2,
+      "color": "#ff3437",
+      "anchorX": 1190,
+      "anchorY": 105,
+      "slotWidth": 160,
+      "activeWidth": 160,
+      "inactiveWidth": 84,
+      "activeHeight": 155,
+      "inactiveHeight": 100,
+      "label": "VOLUTE"
+    },
+    {
+      "id": "fete-des-gosses",
+      "index": 3,
+      "color": "#62b8aa",
+      "anchorX": 1350,
+      "anchorY": 105,
+      "slotWidth": 160,
+      "activeWidth": 160,
+      "inactiveWidth": 84,
+      "activeHeight": 155,
+      "inactiveHeight": 100,
+      "label": "FÊTE DES GOSSES"
+    },
+    {
+      "id": "lucky-pip",
+      "index": 4,
+      "color": "#41224b",
+      "anchorX": 1510,
+      "anchorY": 105,
+      "slotWidth": 160,
+      "activeWidth": 160,
+      "inactiveWidth": 84,
+      "activeHeight": 155,
+      "inactiveHeight": 100,
+      "label": "LUCKY PIP"
+    }
+  ]
+}

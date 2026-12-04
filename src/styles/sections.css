@@ -1,0 +1,948 @@
+/* Intro, projets (livre) et parcours (frise). */
+
+/* ---------- Intro ---------- */
+
+.hero {
+  --cta-h: clamp(52px, 7vw, 100px);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(150px, 30vw, 470px);
+  align-items: center;
+  gap: 0 clamp(12px, 3vw, 48px);
+  padding: clamp(20px, 3.4vw, 52px) var(--gutter) 0;
+}
+
+.hero__text {
+  padding-bottom: calc(var(--cta-h) / 2);
+}
+
+.hero__title {
+  display: grid;
+  gap: clamp(8px, 1.8vw, 28px);
+}
+
+.hero__title img:first-child {
+  width: 100%;
+}
+
+.hero__title img:last-child {
+  width: 74%;
+}
+
+.hero__role {
+  margin-top: clamp(14px, 2.6vw, 40px);
+  font-family: var(--mono);
+  font-size: clamp(0.95rem, 2.45vw, 2.2rem);
+  letter-spacing: -0.01em;
+}
+
+/* Rôle sur deux lignes : statut puis métier, plus discret. */
+.hero__role span {
+  display: block;
+}
+
+.hero__role-sub {
+  margin-top: 0.3em;
+  font-size: 0.72em;
+  opacity: 0.72;
+}
+
+/* Entrée du texte : chaque ligne monte de derrière sa base, comme le personnage. */
+.hero__title img,
+.hero__role {
+  animation: hero-line 0.7s cubic-bezier(0.3, 0.7, 0.5, 1) 0.15s 1 both;
+}
+
+.hero__title img:last-child {
+  animation-delay: 0.3s;
+}
+
+.hero__role {
+  animation-delay: 0.45s;
+}
+
+/* Le masque suit la translation : la ligne semble sortir d'une fente. */
+@keyframes hero-line {
+  from {
+    transform: translateY(100%);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__title img,
+  .hero__role {
+    animation: none;
+  }
+}
+
+.no-motion .hero__title img,
+.no-motion .hero__role {
+  animation: none;
+}
+
+/* Personnage : aligné en bas, les pieds passent derrière le bouton. */
+.hero__figure {
+  position: relative;
+  align-self: end;
+}
+
+.hero__character {
+  width: 100%;
+  height: auto;
+  /* Compense la marge transparente du bas : les jambes touchent le filet. */
+  translate: 0 3.3%;
+}
+
+/* Entrée : le personnage monte de derrière le filet, bouge la tête, puis salue. */
+.hero__figure {
+  /* Coupe au niveau du filet sans rogner la main ni les cheveux. */
+  clip-path: inset(-50% -50% 0 -50%);
+}
+
+.hero__rig {
+  position: relative;
+  /* Montée sans dépassement : il s'arrête pile à sa hauteur. */
+  animation: hero-rise 0.7s cubic-bezier(0.3, 0.7, 0.5, 1) 0.15s 1 both;
+}
+
+/* Bras et tête : calques superposés au corps, les raccords restent cachés. */
+.hero__arm,
+.hero__head {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__arm {
+  transform-origin: 30.96% 64.02%;
+  animation: hero-wave 1.9s ease-in-out 1.05s 1 both;
+}
+
+.hero__body {
+  position: relative;
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(104%);
+  }
+}
+
+/* Trois battements de la main autour du coude, puis retour à la pose du dessin. */
+@keyframes hero-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  14%,
+  46%,
+  78% {
+    transform: rotate(-10deg);
+  }
+  30%,
+  62% {
+    transform: rotate(-2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__rig,
+  .hero__arm {
+    animation: none;
+  }
+}
+
+.no-motion .hero__rig,
+.no-motion .hero__arm {
+  animation: none;
+}
+
+/* Bouton à cheval sur le filet qui ferme l'intro. */
+.hero__cta {
+  grid-column: 1 / -1;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  margin: calc(var(--cta-h) / -2) calc(var(--gutter) * -1) 0;
+}
+
+.hero__cta::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: var(--ink);
+}
+
+.pill--hero {
+  position: relative;
+  justify-content: center;
+  gap: 0.8em;
+  width: min(100% - 2 * var(--gutter), 760px);
+  min-height: var(--cta-h);
+  padding: 0 clamp(20px, 4vw, 64px);
+  border-radius: calc(var(--cta-h) * 0.32);
+  box-shadow: none;
+  font-family: var(--mono);
+  font-size: clamp(0.9rem, 2.1vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pill--hero span {
+  transition: transform 0.25s var(--ease);
+}
+
+.pill--hero:hover {
+  transform: none;
+  box-shadow: 0 5px 0 var(--ink);
+  translate: 0 -3px;
+}
+
+.pill--hero:hover span {
+  transform: translateY(4px);
+}
+
+/* Ronds aux extrémités, comme des rivets. */
+.pill--hero::before,
+.pill--hero::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: calc(var(--cta-h) * 0.16);
+  aspect-ratio: 1;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.pill--hero::before {
+  left: calc(var(--cta-h) * 0.22);
+}
+
+.pill--hero::after {
+  right: calc(var(--cta-h) * 0.22);
+}
+
+/* ---------- Projets ---------- */
+
+.projects {
+  position: relative;
+  /* Hauteurs liées à l'écran : la section entière tient sous la nav sans défiler. */
+  --pad-top: clamp(52px, min(8.5vw, 8svh), 130px);
+  --pad-bottom: clamp(16px, min(4vw, 2.5svh), 56px);
+  --title-h: clamp(40px, min(6.7vw, 8.5svh), 100px);
+  /* Largeur du livre = hauteur restante (titre, légende et marges retirés) ÷ hauteur utile de la scène (0,52 × largeur). */
+  --book-w: min(1400px, (100svh - var(--nav-height) - var(--pad-top) - var(--title-h) - var(--pad-bottom) - 64px) * 1.92);
+  margin-top: calc(var(--cta-h, 80px) / -2);
+  padding: var(--pad-top) var(--gutter) var(--pad-bottom);
+  /* Le bord haut arrondi est dessiné dans l'image. */
+  background: url('/assets/06-ui/fond-projets.png') top center / 100% 100% no-repeat;
+  color: #fff;
+  overflow-x: clip;
+}
+
+.hero + .projects {
+  --cta-h: clamp(52px, 7vw, 100px);
+}
+
+/* Languette qui pend au centre et invite à descendre. */
+.projects__pull {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--cta-h) / 2);
+  width: auto;
+  height: clamp(56px, min(10vw, 10svh), 150px);
+  transform: translateX(-50%);
+  transform-origin: top center;
+  animation: sway 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.projects__scroll {
+  position: absolute;
+  left: calc(50% + clamp(48px, 6.5vw, 96px));
+  top: calc(var(--cta-h) / 2 + clamp(28px, min(5vw, 6svh), 76px));
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: clamp(0.72rem, 1.1vw, 1rem);
+}
+
+.projects__scroll svg {
+  width: 2.4em;
+  margin-top: 0.5em;
+}
+
+.projects__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: var(--book-w);
+  margin: 0 auto;
+}
+
+.projects .lettering img {
+  height: var(--title-h);
+}
+
+.projects__counter {
+  font-family: var(--mono);
+  font-size: clamp(0.9rem, 1.5vw, 1.3rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+.book {
+  position: relative;
+  /* flow-root : la marge négative de la scène reste à l'intérieur, les flèches restent centrées sur le livre. */
+  display: flow-root;
+  max-width: var(--book-w);
+  margin: 0 auto;
+  border-radius: 16px;
+}
+
+/* Repère 1800 × 1000 : les marque-pages sont placés en % de cette scène. */
+.book__stage {
+  position: relative;
+  aspect-ratio: 9 / 5;
+  /* L'image garde une marge transparente : on agrandit pour que le livre occupe la largeur. */
+  transform: scale(1.22);
+  /* Rogne le vide transparent du haut des images (le livre remonte sous le titre) et laisse de l'air pour l'ombre. */
+  margin: -6% 0 2.5%;
+}
+
+.book__image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  filter: drop-shadow(0 18px 18px rgb(6 14 80 / 0.35));
+}
+
+/* Accès direct aux projets : masqué, la rangée n'apparaît que lors de la navigation au clavier. */
+.book__marks {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  gap: 6px;
+  transform: translateX(-50%);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.book__marks:focus-within {
+  clip-path: none;
+}
+
+.book__mark {
+  min-height: 44px;
+  padding: 0 14px;
+  background: #fff6eb;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font: inherit;
+}
+
+.book__mark[aria-pressed='true'] {
+  background: var(--yellow);
+}
+
+.book__mark:focus-visible {
+  outline-color: var(--yellow);
+}
+
+/* Flèches posées dans les marges vides de l'image, de part et d'autre du livre. */
+.book__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 3.6vw, 54px);
+  height: clamp(44px, 3.6vw, 54px);
+  padding: 0;
+  background: #fff6eb;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 24%;
+  translate: 0 -50%;
+  transition: transform 0.2s var(--ease), background 0.2s;
+}
+
+.book__arrow--prev {
+  left: clamp(-10px, -0.4vw, 0px);
+}
+
+.book__arrow--next {
+  right: clamp(-10px, -0.4vw, 0px);
+}
+
+.book__arrow span {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.3rem, 1.9vw, 1.7rem);
+  line-height: 1;
+}
+
+.book__arrow:hover {
+  background: var(--yellow);
+  transform: scale(1.08);
+}
+
+.book__arrow:active {
+  transform: scale(0.94);
+}
+
+/* Étiquette blanche qui chevauche le bas du livre. */
+.projects__legend {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px clamp(12px, 2vw, 28px);
+  width: min(100%, 900px);
+  margin: clamp(8px, 1.4svh, 20px) auto 0;
+  padding: 4px clamp(18px, 3vw, 44px);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: clamp(0.9rem, 1.5vw, 1.3rem);
+  font-weight: 700;
+}
+
+.projects__name {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.projects__rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.projects__legend a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--cobalt);
+  text-decoration: none;
+}
+
+.projects__legend a[href]:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-2.5deg);
+  }
+  50% {
+    transform: translateX(-50%) rotate(2.5deg);
+  }
+}
+
+/* ---------- Parcours ---------- */
+
+.path {
+  padding: 0 var(--gutter) clamp(36px, 5vw, 72px);
+}
+
+.path > .rule {
+  margin: 0 calc(var(--gutter) * -0.75) clamp(28px, 4.4vw, 64px);
+}
+
+.path__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.path .lettering img {
+  height: clamp(34px, 5.6vw, 84px);
+}
+
+.path__hint {
+  font-size: clamp(0.8rem, 1.25vw, 1.1rem);
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1400px;
+  margin: clamp(18px, 3vw, 44px) auto 0;
+  padding-bottom: clamp(26px, 3.4vw, 48px);
+}
+
+/* Ligne qui relie les points. */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(clamp(26px, 3.4vw, 48px) + 12px);
+  height: 2px;
+  background: var(--cobalt);
+}
+
+.timeline__year {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: clamp(8px, 1.2vw, 16px);
+  min-height: 72px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 3vw, 2.7rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.timeline__label {
+  padding: 0 0.3em;
+  border-radius: 8px;
+  transition: background 0.25s, transform 0.25s var(--ease);
+}
+
+.timeline__dot {
+  position: relative;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  background: var(--cream);
+  border: 2px solid var(--cobalt);
+  border-radius: 50%;
+  transition: background 0.25s, transform 0.25s var(--ease), border-color 0.25s;
+}
+
+.timeline__year:hover .timeline__dot {
+  transform: scale(1.18);
+}
+
+.timeline__year:hover .timeline__label {
+  transform: translateY(-2px);
+}
+
+.timeline__year[aria-pressed='true'] .timeline__label {
+  background: var(--yellow);
+}
+
+.timeline__year[aria-pressed='true'] .timeline__dot {
+  background: var(--coral);
+  border-color: var(--ink);
+  transform: scale(1.2);
+}
+
+/* Trait qui relie l'année choisie à sa carte. */
+.timeline__year[aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 100%;
+  width: 2px;
+  height: clamp(26px, 3.4vw, 48px);
+  margin-top: -6px;
+  background: var(--cobalt);
+}
+
+.path__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.52fr);
+  align-items: center;
+  gap: 16px clamp(16px, 3vw, 48px);
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(16px, 2.2vw, 32px) clamp(18px, 3vw, 44px);
+  background: var(--paper);
+  border: 2px solid var(--cobalt);
+  border-radius: clamp(14px, 1.6vw, 22px);
+}
+
+.path__card.is-changing .path__text,
+.path__card.is-changing .path__art {
+  animation: card-in 0.45s var(--ease);
+}
+
+.path__heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px clamp(12px, 1.6vw, 24px);
+}
+
+.path__year {
+  padding-right: clamp(12px, 1.6vw, 24px);
+  border-right: 2px solid var(--ink);
+  color: var(--cobalt);
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3.3vw, 3rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.path__title {
+  flex: 1;
+  min-width: 12ch;
+  font-family: var(--display);
+  font-size: clamp(1.05rem, 2vw, 1.8rem);
+  font-weight: 900;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.path__body {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(12px, 1.8vw, 26px);
+  margin-top: clamp(14px, 2vw, 28px);
+}
+
+.path__icon {
+  flex: none;
+  width: clamp(40px, 4.6vw, 66px);
+}
+
+.path__subtitle {
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 800;
+}
+
+.path__detail {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: clamp(0.85rem, 1.15vw, 1.02rem);
+  line-height: 1.5;
+}
+
+/* Ligne complémentaire d'une année (ex. enseignement), marquée d'un trait bleu. */
+.path__extra {
+  margin-top: 10px;
+  padding-left: 12px;
+  border-left: 3px solid #123af5;
+  font-family: var(--mono);
+  font-size: clamp(0.8rem, 1.05vw, 0.95rem);
+  line-height: 1.5;
+}
+
+/* Cadre fixe pour toutes les illustrations : la carte garde la même taille. */
+.path__art {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (max-width: 720px) {
+  /* Flèches sous le livre pour laisser toute la largeur aux pages. */
+  .book {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+  }
+
+  .book__stage {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: 0 calc(var(--gutter) * -0.75);
+  }
+
+  .book__arrow {
+    position: static;
+    translate: none;
+  }
+
+  .book__arrow--prev {
+    justify-self: end;
+  }
+
+  .projects__legend {
+    margin-top: 12px;
+  }
+
+  .path__card {
+    grid-template-columns: 1fr;
+  }
+
+  /* Deux lignes réservées : le texte ne fait pas varier la hauteur de la carte. */
+  .path__title {
+    min-height: 2.3em;
+  }
+
+  .path__detail {
+    min-height: 3em;
+  }
+
+  .path__art {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .projects__scroll {
+    display: none;
+  }
+
+  .pill--hero::before,
+  .pill--hero::after {
+    display: none;
+  }
+
+  .timeline__year[aria-pressed='true']::after {
+    bottom: -22px;
+  }
+}
+
+/* ---------- Fiche projet (clic sur le livre) ---------- */
+
+/* Zone cliquable posée sur les pages du livre, sous les marque-pages. */
+.book__open {
+  position: absolute;
+  inset: 29% 13% 12%;
+  display: grid;
+  place-items: end center;
+  padding: 0 0 4%;
+  background: transparent;
+  border: 0;
+  border-radius: 14px;
+}
+
+.book__open::after {
+  content: attr(data-hint);
+  padding: 8px 16px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font: 700 0.8rem var(--mono);
+  color: var(--ink);
+  opacity: 0;
+  translate: 0 6px;
+  transition: opacity 0.2s, translate 0.2s;
+}
+
+.book__open:hover::after,
+.book__open:focus-visible::after {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Fiche projet : intro, technos, quatre blocs de texte, galerie. */
+.window[data-kind='projet'] {
+  width: min(1080px, calc(100vw - 24px));
+}
+
+.window[data-kind='projet'] .window__body {
+  display: grid;
+  gap: 28px;
+}
+
+.sheet__intro {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+
+.sheet__kind {
+  font: 700 0.8rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sheet__description {
+  max-width: 62ch;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.sheet__techs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.tech {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-width: 84px;
+  padding: 10px 8px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.tech svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tech svg .fill {
+  fill: currentColor;
+}
+
+.tech svg text {
+  fill: currentColor;
+  stroke: none;
+  text-anchor: middle;
+  font-family: var(--mono);
+  font-weight: 800;
+}
+
+.sheet__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sheet__block {
+  padding: 18px 20px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.sheet__block h3,
+.sheet__gallery h3 {
+  margin-bottom: 8px;
+  font: 700 0.8rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sheet__block p {
+  line-height: 1.55;
+}
+
+.sheet__gallery figure {
+  margin: 0;
+}
+
+.sheet__shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  max-height: min(58vh, 560px);
+  object-fit: contain;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--ink);
+}
+
+.sheet__gallery figcaption {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.sheet__thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.sheet__thumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--ink);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s, translate 0.2s var(--ease);
+}
+
+.sheet__thumb:hover,
+.sheet__thumb:focus-visible,
+.sheet__thumb[aria-pressed='true'] {
+  opacity: 1;
+}
+
+.sheet__thumb[aria-pressed='true'] {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.sheet__thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
+@media (max-width: 720px) {
+  .sheet__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sheet__thumbs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Apparitions au scroll ---------- */
+
+.reveal {
+  transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal:not(.is-revealed) {
+  opacity: 0;
+  translate: 0 32px;
+}
+
+.no-motion .reveal {
+  opacity: 1;
+  translate: none;
+  transition: none;
+}

@@ -1,0 +1,12 @@
+{
+  "id": "livre-transition-volute-vers-fete-des-gosses",
+  "fps": 30,
+  "frameCount": 25,
+  "durationSeconds": 0.833,
+  "width": 1200,
+  "height": 800,
+  "alpha": true,
+  "uniqueFrames": 25,
+  "framePattern": "frames/%04d.webp",
+  "playback": "one-shot; idle or replay controlled by site"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "lettre-fermeture",
+  "fps": 30,
+  "frameCount": 45,
+  "durationSeconds": 1.5,
+  "width": 1200,
+  "height": 900,
+  "alpha": true,
+  "uniqueFrames": 35,
+  "framePattern": "frames/%04d.webp",
+  "playback": "one-shot; idle or replay controlled by site"
+}

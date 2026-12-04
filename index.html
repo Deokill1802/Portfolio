@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Théo Ruel — Etudiant Master Informatique, Développeur Full Stack</title>
+    <meta name="description" content="Portfolio de Théo Ruel, étudiant en master informatique et développeur full stack : projets, parcours et contact." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Théo Ruel" />
+    <meta property="og:title" content="Théo Ruel — Etudiant Master Informatique, Développeur Full Stack" />
+    <meta property="og:description" content="Projets, parcours et contact : sites vitrines animés en 3D, plateforme Next.js + Supabase." />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#fff6eb" />
+    <link rel="icon" href="/assets/06-ui/logo-tr.svg" />
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/sections.css" />
+    <link rel="stylesheet" href="/src/styles/desk.css" />
+    <link rel="stylesheet" href="/src/styles/contact.css" />
+    <link rel="stylesheet" href="/src/styles/profile.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu" data-i18n="skip">Aller au contenu</a>
+
+    <header class="nav">
+      <a class="nav__logo" href="#accueil" aria-label="Théo Ruel — accueil" data-i18n-attr="aria-label:nav.home">
+        <img src="/assets/06-ui/logo-tr.svg" alt="" />
+      </a>
+      <nav class="nav__links" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.label">
+        <a href="#projets" data-i18n="nav.projects">Projets</a>
+        <a href="#a-propos" data-i18n="nav.about">À propos</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <span class="nav__cv-wrap"><a class="nav__cv" data-link="cv">CV</a></span>
+    </header>
+
+    <main id="contenu">
+      <!-- Intro -->
+      <section class="hero" id="accueil">
+        <div class="hero__text">
+          <h1 class="hero__title">
+            <img src="/assets/06-ui/lettres-portfolio.png" alt="Portfolio" width="741" height="148" />
+            <img src="/assets/06-ui/lettres-theo-ruel.png" alt="Théo Ruel" width="779" height="146" />
+          </h1>
+          <p class="hero__role">
+            <span class="hero__role-main" data-i18n="hero.main">Etudiant Master Informatique</span>
+            <span class="hero__role-sub" data-i18n="hero.sub">Développeur Full Stack</span>
+          </p>
+        </div>
+        <div class="hero__figure">
+          <div class="hero__rig">
+            <img class="hero__character hero__arm" src="/assets/01-hero/personnage-bras.webp" alt="" aria-hidden="true" width="1040" height="1512" />
+            <img class="hero__character hero__body" src="/assets/01-hero/personnage-corps.webp" alt="Théo, illustré, qui salue de la main" data-i18n-attr="alt:hero.alt" width="1040" height="1512" />
+            <img class="hero__character hero__head" src="/assets/01-hero/personnage-tete.webp" alt="" aria-hidden="true" width="1040" height="1512" />
+          </div>
+        </div>
+        <div class="hero__cta">
+          <a class="pill pill--hero" href="#projets"><span data-i18n="hero.cta">Découvrir mes projets</span> <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <!-- Projets -->
+      <section class="projects" id="projets" aria-labelledby="titre-projets">
+        <img class="projects__pull" src="/assets/06-ui/languette-scroll.svg" alt="" width="200" height="350" />
+        <p class="projects__scroll" aria-hidden="true">
+          <svg viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M38 4C26 2 12 8 4 22M4 22l1-9M4 22l9-2" /></svg>
+          <span data-i18n="projects.scroll">ou faites défiler</span>
+        </p>
+        <div class="projects__head">
+          <h2 id="titre-projets" class="lettering"><img src="/assets/06-ui/lettres-projets.png" alt="Projets" data-i18n-src data-i18n-attr="alt:projects.title" /></h2>
+          <p class="projects__counter" aria-hidden="true"><span id="projet-numero">01</span> / 04</p>
+        </div>
+
+        <div class="book" id="livre" tabindex="0" role="group" aria-label="Livre des projets — flèches gauche et droite pour tourner les pages" data-i18n-attr="aria-label:book.label">
+          <button class="book__arrow book__arrow--prev" type="button" aria-label="Projet précédent" data-i18n-attr="aria-label:book.prev">
+            <span aria-hidden="true">←</span>
+          </button>
+          <div class="book__stage">
+            <img class="book__image" id="livre-image" alt="" width="1800" height="1000" />
+            <div class="book__marks" id="livre-marque-pages"></div>
+          </div>
+          <button class="book__arrow book__arrow--next" type="button" aria-label="Projet suivant" data-i18n-attr="aria-label:book.next">
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <p class="projects__legend" aria-live="polite">
+          <span class="projects__name" id="projet-titre">01 / Atlas</span>
+          <span class="projects__rule" aria-hidden="true"></span>
+          <a id="projet-lien"><span data-i18n="project.view">Voir le projet</span> <span aria-hidden="true">↗</span></a>
+        </p>
+      </section>
+
+      <!-- À propos -->
+      <section class="profile" id="a-propos" aria-labelledby="titre-a-propos">
+<h2 id="titre-a-propos" class="profile-title"><img src="/assets/06-ui/lettres-a-propos-ligne.png" alt="À propos de moi" data-i18n-src data-i18n-attr="alt:about.title"></h2>
+<div class="profile-intro"><figure class="profile-photo"><picture><img src="/assets/profil/theo.webp" alt="Théo Ruel" width="480" height="480"></picture></figure>
+<div class="profile-story"><h3><span lang="fr">Ce qui me motive</span><span lang="en">What motivates me</span></h3><p><span lang="fr">Ce que j’aime dans le développement, c’est le moment où je comprends enfin pourquoi quelque chose ne marche pas. Je découpe le problème, je teste une idée et je recommence. Et quand quelqu’un peut vraiment se servir de ce que j’ai construit, c’est encore mieux.</span><span lang="en">What I love about development is that moment when I finally understand why something is going wrong. I break the problem down, try an idea and start again. And when someone actually gets to use what I’ve built, that feels even better.</span></p></div><div class="profile-languages">
+  <h3><span lang="fr">Mes langues</span><span lang="en">Languages</span></h3>
+  <dl>
+    <div><dt><svg class="language-flag" viewBox="0 0 60 40" width="27" height="18" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h60v40H0z"/><path fill="#002395" d="M0 0h20v40H0z"/><path fill="#ed2939" d="M40 0h20v40H40z"/></svg><span lang="fr">Français</span><span lang="en">French</span></dt><dd><span lang="fr">Langue maternelle</span><span lang="en">Native language</span></dd></div>
+    <div><dt><svg class="language-flag" viewBox="0 0 60 40" width="27" height="18" aria-hidden="true" focusable="false"><svg y="0" width="60" height="40" viewBox="0 0 60 30" preserveAspectRatio="none"><path fill="#012169" d="M0 0h60v30H0z"/><path d="m0 0 60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="m0 0 30 15h-4L0 2zm60 0L30 15v-2L56 0zM0 30l30-15v2L4 30zm60 0L30 15h4l26 13z" fill="#c8102e"/><path d="M30 0v30M0 15h60" stroke="white" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg></svg><span lang="fr">Anglais</span><span lang="en">English</span></dt><dd>B2</dd></div>
+    <div><dt><svg class="language-flag" viewBox="0 0 60 40" width="27" height="18" aria-hidden="true" focusable="false"><path fill="#aa151b" d="M0 0h60v40H0z"/><path fill="#f1bf00" d="M0 10h60v20H0z"/></svg><span lang="fr">Espagnol</span><span lang="en">Spanish</span></dt><dd><span lang="fr">Notions</span><span lang="en">Basic knowledge</span></dd></div>
+  </dl>
+</div>
+<div class="profile-hobbies"><h3><span lang="fr">En dehors du code</span><span lang="en">Beyond coding</span></h3><ul><li><img src="/assets/profil/loisirs/pokemon-platine.webp" width="100" height="72" alt="" loading="lazy"><span lang="fr">Jeux vidéo</span><span lang="en">Video games</span></li><li><img src="/assets/profil/loisirs/trophee-foot.webp" width="100" height="72" alt="" loading="lazy"><span lang="fr">Football</span><span lang="en">Football</span></li><li><img src="/assets/profil/loisirs/echecs.webp" width="100" height="72" alt="" loading="lazy"><span lang="fr">Échecs</span><span lang="en">Chess</span></li><li><img src="/assets/profil/loisirs/lego-et-r2.webp" width="100" height="72" alt="" loading="lazy"><span lang="fr">LEGO</span><span lang="en">LEGO</span></li><li><img src="/assets/profil/loisirs/photo-ski.webp" width="100" height="72" alt="" loading="lazy"><span lang="fr">Ski</span><span lang="en">Skiing</span></li><li><img src="/assets/profil/loisirs/montre.webp" width="100" height="72" alt="" loading="lazy"><span lang="fr">Horlogerie</span><span lang="en">Watchmaking</span></li></ul></div></div>
+<div class="profile-tools"><h3><span lang="fr">Mes compétences</span><span lang="en">My skills</span></h3><div class="profile-group profile-skills"><h4><span lang="fr">Fondamentaux</span><span lang="en">Core skills</span></h4><ul><li><span lang="fr">Algorithmique</span><span lang="en">Algorithms</span></li><li><span lang="fr">Structures de données</span><span lang="en">Data structures</span></li><li><span lang="fr">Programmation objet</span><span lang="en">Object-oriented programming</span></li><li><span lang="fr">Conception UML</span><span lang="en">UML design</span></li><li><span lang="fr">API REST</span><span lang="en">REST APIs</span></li><li><span lang="fr">Bases de données SQL</span><span lang="en">SQL databases</span></li><li><span lang="fr">Réseaux</span><span lang="en">Networking</span></li><li><span lang="fr">Responsive et accessibilité</span><span lang="en">Responsive and accessible UI</span></li></ul></div><div class="profile-group"><h4><span lang="fr">Web et interfaces</span><span lang="en">Web and interfaces</span></h4><ul><li><img class="profile-logo" data-logo="html5" alt="" width="44" height="44" loading="lazy"><span>HTML</span></li><li><img class="profile-logo" data-logo="css3" alt="" width="44" height="44" loading="lazy"><span>CSS</span></li><li><img class="profile-logo" data-logo="javascript" alt="" width="44" height="44" loading="lazy"><span>JavaScript</span></li><li><img class="profile-logo" data-logo="typescript" alt="" width="44" height="44" loading="lazy"><span>TypeScript</span></li><li><img class="profile-logo" data-logo="react" alt="" width="44" height="44" loading="lazy"><span>React</span></li><li><img class="profile-logo" data-logo="nextjs" alt="" width="44" height="44" loading="lazy"><span>Next.js</span></li><li><img class="profile-logo" data-logo="tailwindcss" alt="" width="44" height="44" loading="lazy"><span>Tailwind CSS</span></li><li><img class="profile-logo" data-logo="vitejs" alt="" width="44" height="44" loading="lazy"><span>Vite</span></li></ul></div><div class="profile-group"><h4><span lang="fr">Backend et données</span><span lang="en">Backend and data</span></h4><ul><li><img class="profile-logo" data-logo="nodejs" alt="" width="44" height="44" loading="lazy"><span>Node.js</span></li><li><img class="profile-logo" data-logo="php" alt="" width="44" height="44" loading="lazy"><span>PHP</span></li><li><img class="profile-logo" data-logo="python" alt="" width="44" height="44" loading="lazy"><span>Python</span></li><li><img class="profile-logo" data-logo="java" alt="" width="44" height="44" loading="lazy"><span>Java</span></li><li><img class="profile-logo" data-logo="spring" alt="" width="44" height="44" loading="lazy"><span>Spring Boot</span></li><li><img class="profile-logo" data-logo="supabase" alt="" width="44" height="44" loading="lazy"><span>Supabase</span></li><li><img class="profile-logo" data-logo="postgresql" alt="" width="44" height="44" loading="lazy"><span>PostgreSQL</span></li><li><img class="profile-logo" data-logo="mariadb" alt="" width="44" height="44" loading="lazy"><span>MariaDB</span></li><li><img class="profile-logo" data-logo="sqlite" alt="" width="44" height="44" loading="lazy"><span>SQLite</span></li><li><img class="profile-logo" data-logo="mysql" alt="" width="44" height="44" loading="lazy"><span>MySQL</span></li></ul></div><div class="profile-group"><h4><span lang="fr">Mobile, jeux et création</span><span lang="en">Mobile, games and creation</span></h4><ul><li><img class="profile-logo" data-logo="kotlin" alt="" width="44" height="44" loading="lazy"><span>Kotlin</span></li><li><img class="profile-logo" data-logo="androidstudio" alt="" width="44" height="44" loading="lazy"><span>Android Studio</span></li><li><img class="profile-logo" data-logo="blender" alt="" width="44" height="44" loading="lazy"><span>Blender</span></li><li><img class="profile-logo" data-logo="godot" alt="" width="44" height="44" loading="lazy"><span>Godot</span></li><li><img class="profile-logo" data-logo="unity" alt="" width="44" height="44" loading="lazy"><span>Unity</span></li><li><img class="profile-logo" data-logo="csharp" alt="" width="44" height="44" loading="lazy"><span>C#</span></li></ul></div><div class="profile-group"><h4><span lang="fr">Outils de travail</span><span lang="en">Development tools</span></h4><ul><li><img class="profile-logo" data-logo="git" alt="" width="44" height="44" loading="lazy"><span>Git</span></li><li><img class="profile-logo" data-logo="github" alt="" width="44" height="44" loading="lazy"><span>GitHub</span></li><li><img class="profile-logo" data-logo="vscode" alt="" width="44" height="44" loading="lazy"><span>VS Code</span></li><li><img class="profile-logo" data-logo="docker" alt="" width="44" height="44" loading="lazy"><span>Docker</span></li></ul></div></div>
+</section>
+
+      <!-- Parcours -->
+      <section class="path" id="parcours" aria-labelledby="titre-parcours">
+        <div class="rule" aria-hidden="true"><i></i></div>
+        <div class="path__head">
+          <h2 id="titre-parcours" class="lettering"><img src="/assets/06-ui/lettres-parcours.png" alt="Mon parcours" data-i18n-src data-i18n-attr="alt:path.title" /></h2>
+          <p class="path__hint ticks" data-i18n="path.hint">Sélectionnez une année</p>
+        </div>
+        <div class="timeline" id="frise" role="group" aria-label="Années du parcours" data-i18n-attr="aria-label:path.label"></div>
+        <article class="path__card" id="parcours-carte" aria-live="polite">
+          <div class="path__text">
+            <div class="path__heading">
+              <p class="path__year" id="parcours-annee"></p>
+              <h3 class="path__title" id="parcours-titre"></h3>
+            </div>
+            <div class="path__body">
+              <svg class="path__icon" viewBox="0 0 64 56" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M32 14C25 8 15 7 6 9v34c9-2 19-1 26 5 7-6 17-7 26-5V9c-9-2-19-1-26 5z" fill="#fffaf5" stroke="#11121e" />
+                <path d="M32 14v34" stroke="#11121e" />
+                <path d="M12 19c5-.6 10 0 14 2M12 27c5-.6 10 0 14 2M38 21c4-2 9-2.6 14-2M38 29c4-2 9-2.6 14-2" stroke="#123af5" />
+              </svg>
+              <div>
+                <p class="path__subtitle" id="parcours-sous-titre"></p>
+                <p class="path__detail" id="parcours-detail"></p>
+                <p class="path__extra" id="parcours-extra" hidden></p>
+              </div>
+            </div>
+          </div>
+          <img class="path__art" id="parcours-illustration" alt="" />
+        </article>
+      </section>
+      <div class="rule" aria-hidden="true"><i></i></div>
+
+      <!-- Contact -->
+      <section class="contact" id="contact" aria-labelledby="titre-contact">
+        <div class="contact__intro">
+          <h2 id="titre-contact" class="lettering"><img src="/assets/06-ui/lettres-contact.png" alt="Me contacter" data-i18n-src data-i18n-attr="alt:contact.title" /></h2>
+          <ul class="contact__links">
+            <li><a data-email-toggle role="button" tabindex="0" aria-expanded="false">Email <span aria-hidden="true">↗</span></a></li>
+            <li><a data-link="github">GitHub <span aria-hidden="true">↗</span></a></li>
+            <li><a data-link="linkedin">LinkedIn <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+
+        <div class="letter is-open" id="lettre">
+          <div class="letter__stage">
+            <img class="letter__image" id="lettre-image" src="/assets/05-contact/lettre-ouverte.png" alt="" width="1200" height="900" />
+            <button class="letter__toggle" id="lettre-ouvrir" type="button" aria-expanded="true" aria-controls="lettre-formulaire" hidden><span data-i18n="letter.write">Écris-moi</span> <span aria-hidden="true">↗</span></button>
+          </div>
+          <form class="letter__form" id="lettre-formulaire" novalidate>
+            <h3 class="letter__heading" data-i18n="letter.write">Écris-moi</h3>
+            <button class="letter__close" id="lettre-fermer" type="button" aria-label="Fermer la lettre" data-i18n-attr="aria-label:letter.close">×</button>
+            <div class="field field--email">
+              <label for="champ-email" data-i18n="letter.email">Votre email</label>
+              <input id="champ-email" name="email" type="email" autocomplete="email" placeholder="Votre email" data-i18n-attr="placeholder:letter.email" required aria-describedby="erreur-email" />
+              <p class="field__error" id="erreur-email"></p>
+            </div>
+            <div class="field field--message">
+              <label for="champ-message" data-i18n="letter.message">Votre message</label>
+              <textarea id="champ-message" name="message" placeholder="Votre message" data-i18n-attr="placeholder:letter.message" required aria-describedby="erreur-message"></textarea>
+              <p class="field__error" id="erreur-message"></p>
+            </div>
+            <p class="letter__status" id="lettre-statut" role="status" aria-live="polite"></p>
+            <button class="letter__send" id="lettre-envoyer" type="submit"><span data-i18n="letter.send">Envoyer</span> <span aria-hidden="true">↗</span></button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div class="rule" aria-hidden="true"><i></i></div>
+    <footer class="footer">
+      <p data-i18n="footer">Théo Ruel — Etudiant Master Informatique · Développeur Full Stack</p>
+      <a href="#accueil"><span data-i18n="footer.top">Retour en haut</span> <span aria-hidden="true">↑</span></a>
+    </footer>
+
+    <!-- Fenêtre partagée : fiches d'objets et applications du bureau -->
+    <dialog class="window" id="fenetre" aria-labelledby="fenetre-titre">
+      <img class="window__intro" alt="" width="1000" height="680" />
+      <div class="window__frame">
+        <header class="window__bar">
+          <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h2 class="window__title" id="fenetre-titre"></h2>
+          <button class="window__close" type="button" aria-label="Fermer la fenêtre" data-i18n-attr="aria-label:window.close">×</button>
+        </header>
+        <div class="window__body"></div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "checks": [
+    "forward endpoint",
+    "backward reversed frame order",
+    "rapid clicks destination",
+    "reduced motion",
+    "load failure and retry"
+  ],
+  "method": "JavaScript controller tested with simulated DOM and animation clock; not a browser visual test"
+}

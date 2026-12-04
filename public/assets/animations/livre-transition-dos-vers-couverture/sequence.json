@@ -1,0 +1,12 @@
+{
+  "id": "livre-transition-dos-vers-couverture",
+  "fps": 30,
+  "frameCount": 33,
+  "durationSeconds": 1.1,
+  "width": 1200,
+  "height": 800,
+  "alpha": true,
+  "uniqueFrames": 33,
+  "framePattern": "frames/%04d.webp",
+  "playback": "one-shot; idle or replay controlled by site"
+}

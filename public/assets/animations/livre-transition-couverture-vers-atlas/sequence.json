@@ -1,0 +1,12 @@
+{
+  "id": "livre-transition-couverture-vers-atlas",
+  "fps": 30,
+  "frameCount": 31,
+  "durationSeconds": 1.033,
+  "width": 1200,
+  "height": 800,
+  "alpha": true,
+  "uniqueFrames": 31,
+  "framePattern": "frames/%04d.webp",
+  "playback": "one-shot; idle or replay controlled by site"
+}

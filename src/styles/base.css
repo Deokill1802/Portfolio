@@ -1,0 +1,651 @@
+/* Socle : variables, remise à zéro, navigation, boutons, fenêtre modale. */
+
+:root {
+  --ink: #11121e;
+  --cream: #fff6eb;
+  --cobalt: #123af5;
+  --yellow: #fff45e;
+  --coral: #ff5a50;
+  --paper: #fffaf5;
+  --line: #b7b8bd;
+  --font: 'Avenir Next', 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'Courier New', monospace;
+  --display: 'Avenir Next Heavy', 'Segoe UI Black', 'Arial Black', var(--font);
+  --gutter: clamp(16px, 4vw, 56px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-height: clamp(64px, 6.6vw, 96px);
+  --site-width: 1600px;
+  --cursor: url('/assets/06-ui/curseur-fleche.svg') 4 3, auto;
+  --cursor-pointer: url('/assets/06-ui/curseur-pointeur.svg') 13 4, pointer;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+  background: var(--cream);
+  cursor: var(--cursor);
+}
+
+/* Barre de défilement aux couleurs du site (Chrome, Edge, Safari). */
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+  border-left: 2px solid var(--ink);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cobalt);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--coral);
+}
+
+/* Firefox : pas de pseudo-éléments, seulement deux couleurs. */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--cobalt) var(--cream);
+  }
+}
+
+/* Curseur main sur tout ce qui se clique. */
+a[href],
+button,
+summary,
+label,
+[role='button'] {
+  cursor: var(--cursor-pointer);
+}
+
+/* Écrans très larges (21/9) : le site reste centré à sa largeur de maquette. */
+body {
+  max-width: var(--site-width);
+  margin: 0 auto;
+  overflow-x: hidden;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Lien sans destination configurée : visible mais inactif. */
+a.is-missing {
+  opacity: 0.55;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 10px;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- Navigation ---------- */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 30px);
+  min-height: var(--nav-height);
+  padding: 0 var(--gutter);
+  background: var(--cream);
+}
+
+/* Filet bleu sous la barre, en retrait des bords comme sur la maquette. */
+.nav::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--gutter) / 2);
+  right: calc(var(--gutter) / 2);
+  bottom: 0;
+  height: 2px;
+  background: var(--cobalt);
+}
+
+.nav__logo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding-right: clamp(10px, 2vw, 30px);
+  border-right: 2px solid var(--ink);
+}
+
+.nav__logo img {
+  height: clamp(30px, 3.4vw, 50px);
+  width: auto;
+}
+
+.nav__links {
+  display: flex;
+  flex: 1;
+  font-family: var(--mono);
+  font-size: clamp(0.86rem, 1.5vw, 1.3rem);
+  letter-spacing: 0.02em;
+}
+
+.nav__links a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 clamp(8px, 1.7vw, 26px);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.nav__links a:first-child {
+  padding-left: 0;
+}
+
+/* Point médian entre deux liens. */
+.nav__links a + a::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  transform: translateX(-50%);
+}
+
+/* Soulignement qui se déroule au survol. */
+.nav__links a::after {
+  content: '';
+  position: absolute;
+  left: clamp(8px, 1.7vw, 26px);
+  right: clamp(8px, 1.7vw, 26px);
+  bottom: 6px;
+  height: 2px;
+  background: var(--cobalt);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+
+.nav__links a:first-child::after {
+  left: 0;
+}
+
+.nav__links a:hover::after,
+.nav__links a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Filet vertical avant le bouton CV. */
+.nav__cv-wrap {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+  padding-left: clamp(10px, 2vw, 30px);
+  border-left: 2px solid var(--ink);
+}
+
+/* Bascule de langue : FR · EN, la langue active est encrée. */
+.nav__lang {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 3px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: clamp(0.78rem, 1vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease);
+}
+
+.nav__lang span {
+  display: grid;
+  place-items: center;
+  min-width: 2.4em;
+  height: 34px;
+  padding: 0 6px;
+  border-radius: 999px;
+}
+
+.nav__lang .is-active {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.nav__lang:hover {
+  transform: translateY(-2px) rotate(2deg);
+}
+
+.nav__cv {
+  display: grid;
+  place-items: center;
+  min-width: clamp(64px, 8.4vw, 124px);
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: clamp(0.9rem, 1.3vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: transform 0.2s var(--ease);
+}
+
+.nav__cv[href]:hover {
+  transform: translateY(-2px) rotate(-2deg);
+}
+
+/* ---------- Bouton pilule ---------- */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 28px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--ink);
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.pill:hover {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.pill--blue {
+  background: var(--cobalt);
+  color: #fff;
+}
+
+/* ---------- Décors : traits d'éclat et séparateur ---------- */
+
+/* Trois petits traits, comme dessinés au feutre, avant (et après) un texte. */
+.ticks {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  font-family: var(--mono);
+}
+
+.ticks::before,
+.ticks--both::after {
+  content: '';
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2311121e' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 5l8 4M2 14h9M5 22l7-5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.ticks--both::after {
+  transform: scaleX(-1);
+}
+
+/* Filet bleu terminé par deux « + ». */
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 calc(var(--gutter) / 4);
+  color: var(--cobalt);
+  font-family: var(--mono);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.rule::before,
+.rule::after {
+  content: '+';
+}
+
+.rule i {
+  flex: 1;
+  height: 2px;
+  background: var(--cobalt);
+}
+
+/* ---------- Titres dessinés ---------- */
+
+.lettering img {
+  height: clamp(40px, 6.4vw, 96px);
+  width: auto;
+}
+
+/* ---------- Fenêtre modale ---------- */
+
+.window {
+  width: min(960px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: visible;
+}
+
+.window::backdrop {
+  background: rgb(17 18 30 / 0.62);
+}
+
+.window[open] {
+  display: grid;
+  animation: window-in 0.28s var(--ease);
+}
+
+.window[data-kind='fiche'] {
+  width: min(560px, calc(100vw - 24px));
+}
+
+.window__frame,
+.window__intro {
+  grid-area: 1 / 1;
+}
+
+.window__frame {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 24px);
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.window__intro {
+  display: none;
+  width: 100%;
+  align-self: center;
+}
+
+/* Pendant la séquence d'ouverture : le cadre HTML reste focalisable mais invisible. */
+.window.is-intro .window__intro {
+  display: block;
+}
+
+.window.is-intro .window__frame {
+  opacity: 0;
+}
+
+.window__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 4px 6px 4px 16px;
+  background: var(--yellow);
+  border-bottom: 3px solid var(--ink);
+}
+
+.window__dots {
+  display: flex;
+  gap: 6px;
+}
+
+.window__dots i {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+.window__dots i:first-child {
+  background: var(--coral);
+}
+
+.window__dots i:last-child {
+  background: var(--cobalt);
+}
+
+.window__title {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.window__close {
+  width: 44px;
+  height: 44px;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.window__close:hover {
+  background: var(--coral);
+  color: #fff;
+}
+
+.window__body {
+  padding: clamp(16px, 3vw, 28px);
+  overflow-y: auto;
+}
+
+@keyframes window-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
+/* ---------- Pied de page ---------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 20px var(--gutter);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+/* ---------- Préférences ---------- */
+
+.contrast {
+  --line: #11121e;
+  --cream: #fff;
+  --paper: #fff;
+}
+
+.contrast a.is-missing {
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.no-motion {
+  scroll-behavior: auto;
+}
+
+.no-motion *,
+.no-motion *::before,
+.no-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (max-width: 560px) {
+  .nav {
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .nav__logo {
+    padding-right: 8px;
+  }
+
+  .nav__links a {
+    padding: 0 7px;
+  }
+
+  .nav__links a::after {
+    left: 7px;
+    right: 7px;
+  }
+
+  .nav__cv-wrap {
+    gap: 6px;
+    padding-left: 8px;
+  }
+
+  .nav__lang span {
+    min-width: 2em;
+    padding: 0 3px;
+  }
+
+  .nav__cv {
+    min-width: 48px;
+    padding: 0 12px;
+  }
+}
+
+/* Très petits écrans : le bouton de langue n'affiche que la langue cible. */
+@media (max-width: 420px) {
+  .nav__lang .is-active {
+    display: none;
+  }
+
+  .nav__links {
+    font-size: 0.78rem;
+  }
+
+  .nav__links a {
+    padding: 0 5px;
+  }
+
+  .nav__links a::after {
+    left: 5px;
+    right: 5px;
+  }
+}
+
+/* 360 px et moins : nav resserrée (police, marges, CV) pour tenir sur une seule ligne. */
+@media (max-width: 360px) {
+  .nav {
+    gap: 4px;
+    padding: 0 8px;
+  }
+
+  .nav__logo {
+    padding-right: 6px;
+  }
+
+  .nav__logo img {
+    height: 26px;
+  }
+
+  .nav__links {
+    font-size: 0.72rem;
+    letter-spacing: 0;
+  }
+
+  .nav__links a {
+    padding: 0 4px;
+  }
+
+  .nav__links a::after {
+    left: 4px;
+    right: 4px;
+  }
+
+  .nav__cv-wrap {
+    gap: 4px;
+    padding-left: 6px;
+  }
+
+  .nav__cv {
+    min-width: 40px;
+    padding: 0 8px;
+  }
+}

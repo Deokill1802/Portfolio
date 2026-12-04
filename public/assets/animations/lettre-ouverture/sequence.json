@@ -1,0 +1,12 @@
+{
+  "id": "lettre-ouverture",
+  "fps": 30,
+  "frameCount": 60,
+  "durationSeconds": 2,
+  "width": 1200,
+  "height": 900,
+  "alpha": true,
+  "uniqueFrames": 46,
+  "framePattern": "frames/%04d.webp",
+  "playback": "one-shot; idle or replay controlled by site"
+}

@@ -1,0 +1,26 @@
+# Dépendances et build (Vercel lance `npm run build` lui-même)
+node_modules/
+dist/
+.vercel/
+
+# Outil local de visualisation des animations
+animations-viewer.html
+
+# Sources lourdes jamais chargées par le site (même liste que UNUSED_ASSETS dans vite.config.js)
+public/assets/animations/objet-*/
+public/assets/animations/app-*/
+public/assets/animations/parcours-*/
+public/assets/animations/livre-*/frames/*.png
+public/assets/animations/lettre-*/frames/*.png
+public/assets/animations/livre-*/poster.png
+public/assets/animations/lettre-*/poster.png
+public/assets/03-bureau/
+public/assets/01-hero/*
+!public/assets/01-hero/personnage-tete.webp
+!public/assets/01-hero/personnage-corps.webp
+!public/assets/01-hero/personnage-bras.webp
+public/assets/02-projets/livre-*.png
+public/assets/02-projets/livre-*.svg
+public/assets/02-projets/legende-*.png
+public/assets/02-projets/legende-*.svg
+public/assets/04-parcours/*.png

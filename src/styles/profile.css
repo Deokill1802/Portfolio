@@ -1,0 +1,93 @@
+.profile{padding:clamp(36px,6vw,92px) var(--gutter);color:var(--ink);background:var(--cream)}
+.profile>*{max-width:1120px;margin-inline:auto}.profile-title{display:flex;justify-content:center;margin-bottom:clamp(26px,4vw,54px)}.profile-title img{height:clamp(68px,8vw,112px);width:auto}
+.profile-intro{display:grid;grid-template-columns:minmax(230px, .75fr) 1.65fr;grid-template-areas:"photo story" "hobbies story" "languages languages";gap:22px clamp(36px,5vw,72px);align-items:start}
+.profile-photo{grid-area:photo;position:relative;width:min(78%,265px);margin:7px auto 0;padding:7px 7px 14px;border:3px solid;border-radius:4px;background:white;transform:rotate(-3deg);box-shadow:5px 5px var(--cobalt)}
+.profile-photo:before{content:"";position:absolute;z-index:1;top:-11px;left:34%;width:32%;height:22px;background:var(--yellow);transform:rotate(3deg);border:1px solid #252735}
+.profile-photo img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block}.profile-story{grid-area:story;align-self:stretch;border-left:2px solid var(--cobalt);padding:8px 0 0 clamp(22px,3vw,48px)}
+.profile h3,.profile h4{font-family:var(--display),sans-serif;font-weight:900;line-height:1.13}.profile-story h3,.profile-hobbies h3,.profile-group h4{display:table;padding:.28em .68em;border-radius:2em}.profile-story h3{background:var(--cobalt);color:white;font-size:clamp(24px,3vw,42px)}
+.profile-story p{font-size:clamp(18px,2vw,27px);line-height:1.58;margin:22px 0;max-width:39ch}.profile-hobbies{grid-area:hobbies;text-align:center}.profile-hobbies h3,.profile-group h4{background:var(--yellow);border:2px solid var(--ink)}.profile-hobbies h3{margin:0 auto 15px;font-size:clamp(16px,1.9vw,24px)}
+.profile ul{padding:0;list-style:none;margin:0}.profile li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;line-height:1.2;font-family:var(--mono);font-size:clamp(12px,1.2vw,16px);font-weight:bold}.profile-hobbies ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 6px}.profile-hobbies li img{width:100%;height:clamp(50px,5vw,72px);object-fit:contain}
+.profile-tools{margin-top:42px}.profile-tools>h3{text-align:center;font-size:clamp(34px,4.4vw,64px);margin-bottom:20px}.profile-group{position:relative;margin:0 0 27px}.profile-group:before{content:"";position:absolute;inset:16px 0 auto;height:2px;background:var(--cobalt)}.profile-group h4{position:relative;font-size:clamp(16px,1.5vw,21px);margin-bottom:18px}.profile-group ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:18px 9px}.profile-group li img{object-fit:contain}.profile-group li span{overflow-wrap:anywhere}
+html[lang=fr] .profile [lang=en],html[lang=en] .profile [lang=fr]{display:none}
+@media(max-width:680px){.profile-intro{grid-template-columns:1fr;grid-template-areas:"photo" "story" "languages" "hobbies";gap:26px}.profile-photo{width:185px}.profile-story{border:0;padding:0}.profile-story p{max-width:none}.profile-hobbies ul{max-width:400px;margin:auto}.profile-group ul{grid-template-columns:repeat(auto-fit,minmax(73px,1fr))}.profile{padding-inline:20px}}
+.profile-group li .profile-monogram{width:44px;height:44px;display:grid;place-items:center;border:2px solid currentColor;color:var(--cobalt);background:white;border-radius:10px;font:bold 20px var(--mono)}
+
+.profile-languages { grid-area: languages; }
+.profile-languages h3 { font-size: clamp(20px, 2vw, 28px); }
+/* Les 3 langues toujours sur une seule ligne. */
+.profile-languages dl { display: grid; grid-template-columns: repeat(3, max-content); gap: 12px 28px; margin: 16px 0 0; }
+@media (max-width: 680px) { .profile-languages dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; } }
+.profile-languages dl > div { border-left: 3px solid var(--yellow); padding-left: 10px; }
+.profile-languages dt { font-weight: 750; }
+.profile-languages dd { margin: 3px 0 0; font: .9rem var(--mono); }.profile-languages dt { display: flex; align-items: center; gap: .45em; }
+.language-flag { flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgb(20 20 30 / 18%); }
+
+/* Écran large : intro à gauche, outils à droite, le tout tient dans un écran (tailles liées à vw et svh). */
+@media (min-width: 760px) {
+  .profile { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); grid-template-rows: auto 1fr; grid-template-areas: "title tools" "intro tools"; gap: 0 clamp(24px, 3.5vw, 64px); align-items: stretch; padding: clamp(14px, 2.6svh, 36px) max(var(--gutter), (100% - 1240px) / 2); }
+  .profile > * { max-width: none; margin-inline: 0; }
+  .profile-title { grid-area: title; justify-content: flex-start; margin-bottom: clamp(10px, 2.4svh, 28px); }
+  .profile-title img { height: clamp(28px, min(3.6vw, 6svh), 58px); }
+
+  /* Colonne gauche : titre, photo + récit, langues, loisirs ; étirée à la hauteur des outils. */
+  .profile-intro { grid-area: intro; grid-template-columns: minmax(110px, .5fr) 1fr; grid-template-areas: "photo story" "languages languages" "hobbies hobbies"; align-content: space-between; gap: clamp(12px, 2.2svh, 26px) clamp(16px, 2vw, 30px); }
+  .profile-photo { width: 100%; margin: 8px 0 0; padding: 5px 5px 10px; }
+  .profile-story { padding: 0 0 0 clamp(14px, 1.6vw, 24px); }
+  .profile-story h3 { font-size: clamp(18px, min(2.2vw, 3.6svh), 29px); white-space: nowrap; }
+  .profile-story p { font-size: clamp(14px, min(1.55vw, 2.6svh), 22px); line-height: 1.5; margin: clamp(8px, 1.4svh, 16px) 0 0; max-width: none; }
+  .profile-languages h3 { font-size: clamp(15px, min(1.7vw, 2.8svh), 26px); }
+  .profile-languages dl { grid-template-columns: repeat(3, minmax(0, max-content)); justify-content: space-between; gap: 8px clamp(10px, 1.4vw, 24px); margin-top: clamp(6px, 1.2svh, 12px); }
+  .profile-languages dt { font-size: clamp(14px, min(1.4vw, 2.4svh), 19px); }
+  .profile-languages dd { font-size: clamp(11.5px, min(1.1vw, 1.9svh), 15px); white-space: nowrap; }
+  .profile-hobbies h3 { margin-bottom: clamp(6px, 1.2svh, 12px); font-size: clamp(14px, min(1.5vw, 2.4svh), 22px); }
+  .profile-hobbies ul { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .profile-hobbies li img { height: clamp(36px, min(5vw, 8.5svh), 84px); }
+  .profile li { font-size: clamp(10.5px, min(1vw, 1.65svh), 14px); gap: 4px; }
+
+  /* Colonne droite : outils, nombre de colonnes choisi selon le nombre de logos pour éviter un logo seul sur sa ligne. */
+  .profile-tools { grid-area: tools; margin-top: 0; container-type: inline-size; }
+  .profile-tools > h3 { font-size: clamp(22px, min(2.6vw, 4.4svh), 44px); margin-bottom: clamp(6px, 1.2svh, 14px); }
+  .profile-group { margin-bottom: clamp(8px, 1.8svh, 20px); }
+  .profile-group:last-child { margin-bottom: 0; }
+  .profile-group:before { top: .8em; }
+  .profile-group h4 { font-size: clamp(12px, min(1.2vw, 2svh), 18px); margin-bottom: clamp(6px, 1.2svh, 14px); }
+  .profile-group ul { grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); gap: clamp(6px, 1.3svh, 14px) 4px; }
+  .profile-group:not(.profile-skills) ul:has(> li:nth-child(8):last-child) { --cols: 8; }
+  .profile-group:not(.profile-skills) ul:has(> li:nth-child(7):last-child) { --cols: 7; }
+  .profile-group:not(.profile-skills) ul:has(> li:nth-child(10):last-child) { --cols: 5; }
+  /* Lignes à 8 logos : libellé un peu plus petit pour ne jamais couper un mot. */
+  .profile-group:not(.profile-skills) ul:has(> li:nth-child(8):last-child) li { font-size: clamp(9.5px, min(.82vw, 1.4svh), 12.5px); }
+  .profile-group:not(.profile-skills) ul:has(> li:nth-child(8):last-child) li span { overflow-wrap: normal; }
+  .profile-group li img, .profile-group li .profile-monogram { width: clamp(26px, min(2.9vw, 4.8svh), 46px); height: clamp(26px, min(2.9vw, 4.8svh), 46px); }
+  /* Colonne moyenne : seule la ligne à 8 logos passe en 4+4. */
+  @container (max-width: 520px) {
+    .profile-group:not(.profile-skills) ul:has(> li:nth-child(8):last-child) { --cols: 4; }
+    .profile-group:not(.profile-skills) ul:has(> li:nth-child(8):last-child) li { font-size: clamp(10.5px, min(1vw, 1.65svh), 14px); }
+  }
+  /* Colonne étroite (tablette) : moins de colonnes partout. */
+  @container (max-width: 400px) {
+    .profile-group:not(.profile-skills) ul:has(> li:nth-child(7):last-child) { --cols: 4; }
+    .profile-group:not(.profile-skills) ul:has(> li:nth-child(6):last-child) { --cols: 3; }
+  }
+}
+
+/* Tablette : colonne trop étroite pour « Langue maternelle » sur une ligne. */
+@media (min-width: 760px) and (max-width: 899px) {
+  .profile-languages dd { white-space: normal; }
+}
+
+/* Compétences de fond : pastilles de texte sans logo, plus compactes qu'une grille d'icônes. */
+.profile-group.profile-skills ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.profile-skills li { display: block; padding: .3em .8em; border: 2px solid var(--ink); border-radius: 2em; background: white; font-size: clamp(12px, 1.1vw, 15px); }
+@media (min-width: 760px) {
+  .profile-group.profile-skills ul { gap: clamp(4px, .8svh, 8px) 5px; }
+  .profile-skills li { padding: .2em .65em; border-width: 1.5px; font-size: clamp(10px, min(.9vw, 1.55svh), 13.5px); }
+}
+
+/* Grand écran : « Mobile, jeux et création » et « Outils de travail » côte à côte, une ligne de logos en moins. */
+@media (min-width: 1100px) {
+  .profile-tools { display: grid; grid-template-columns: 6fr 4fr; column-gap: clamp(12px, 1.4vw, 24px); align-content: start; }
+  .profile-tools > * { grid-column: 1 / -1; }
+  .profile-tools > .profile-group:nth-last-child(-n+2) { grid-column: auto; margin-bottom: 0; }
+  .profile-group:not(.profile-skills) ul:has(> li:nth-child(4):last-child) { --cols: 4; }
+}
