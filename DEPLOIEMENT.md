@@ -14,11 +14,11 @@ npm run build
 ```
 
 ## 3. Hébergement (Vercel, gratuit)
-```
-npx vercel deploy dist --prod
-```
-- Première fois : connexion au compte Vercel, puis créer le projet (nom libre).
-- `dist/vercel.json` (copié depuis `public/`) règle le cache : `build/` 1 an, `assets/` 7 jours.
+Le dépôt GitHub `Deokill1802/Portfolio` est relié à Vercel : chaque `git push` sur `main`
+redéploie le site (Vercel lance `npm run build` et publie `dist/`).
+- `vercel.json` (racine) impose Vite + `dist/` et règle le cache : `build/` 1 an, `assets/` 7 jours.
+- `.gitignore` écarte les sources lourdes inutilisées (même liste que `UNUSED_ASSETS`) :
+  un nouvel asset utilisé par le site doit rester hors de ces motifs.
 - Dans Vercel → Settings → Domains : ajouter le domaine, puis chez le registrar
   créer les enregistrements DNS indiqués (A `@` et CNAME `www`).
 
