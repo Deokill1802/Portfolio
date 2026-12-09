@@ -6,7 +6,7 @@ const SUPPORTED = ['fr', 'en'];
 /** Textes fixes de la page (index.html), par langue. */
 const STRINGS = {
   fr: {
-    'meta.title': 'Théo Ruel — Développeur Full Stack, Master Informatique',
+    'meta.title': 'Théo Ruel — Portfolio Développeur Full Stack, Master Informatique',
     'meta.description': 'Théo Ruel, développeur full stack en master informatique à l’Université Savoie Mont Blanc : sites web animés, plateforme Next.js + Supabase, parcours, contact.',
     'lang.switch': 'Switch to English',
     skip: 'Aller au contenu',
@@ -41,7 +41,7 @@ const STRINGS = {
     'window.close': 'Fermer la fenêtre',
   },
   en: {
-    'meta.title': 'Théo Ruel — Full Stack Developer, Computer Science Master’s Student',
+    'meta.title': 'Théo Ruel — Full Stack Developer Portfolio, Computer Science Master’s Student',
     'meta.description': 'Théo Ruel, full stack developer and computer science master’s student at Savoie Mont Blanc University: animated websites, a Next.js + Supabase platform, background, contact.',
     'lang.switch': 'Passer en français',
     skip: 'Skip to content',

@@ -64,6 +64,18 @@ function pruneUnusedAssets() {
  * pour que Google relie le nom « Théo Ruel » à ce site et à ses profils publics.
  */
 function structuredData(url) {
+  // Vignette du petit perso, en 1:1, 4:3 et 16:9 : Google choisit le ratio selon l'affichage.
+  const persoImages = [
+    ['1x1', 1200, 1200],
+    ['4x3', 1200, 900],
+    ['16x9', 1200, 675],
+  ].map(([ratio, width, height]) => ({
+    '@type': 'ImageObject',
+    url: `${url}/perso-${ratio}.png`,
+    width,
+    height,
+    caption: 'Théo Ruel — Portfolio',
+  }));
   const person = {
     '@type': 'Person',
     '@id': `${url}/#theo`,
@@ -71,7 +83,7 @@ function structuredData(url) {
     givenName: 'Théo',
     familyName: 'Ruel',
     url: `${url}/`,
-    image: `${url}/assets/profil/theo.webp`,
+    image: persoImages,
     jobTitle: 'Développeur Full Stack',
     description: 'Développeur full stack et étudiant en master informatique à l’Université Savoie Mont Blanc.',
     email: `mailto:${siteConfig.email}`,
@@ -87,14 +99,23 @@ function structuredData(url) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebSite', '@id': `${url}/#site`, url: `${url}/`, name: 'Théo Ruel', inLanguage: 'fr-FR' },
+      {
+        '@type': 'WebSite',
+        '@id': `${url}/#site`,
+        url: `${url}/`,
+        name: 'Théo Ruel',
+        alternateName: 'Portfolio de Théo Ruel',
+        inLanguage: 'fr-FR',
+      },
       {
         '@type': 'ProfilePage',
         '@id': `${url}/#page`,
         url: `${url}/`,
-        name: 'Théo Ruel — Développeur Full Stack, Master Informatique',
+        name: 'Théo Ruel — Portfolio Développeur Full Stack, Master Informatique',
         inLanguage: 'fr-FR',
         isPartOf: { '@id': `${url}/#site` },
+        primaryImageOfPage: persoImages[0],
+        thumbnailUrl: persoImages[0].url,
         mainEntity: person,
       },
     ],
